@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Obsidian base */
+  --background: #07070a;
+  --surface: #0e0e14;
+  --surface-2: #15151d;
+  --border: #23232e;
+  --foreground: #f4f1ea;
+  --muted: #8a8a99;
+
+  /* Gold accent ramp */
+  --gold: #e8c074;
+  --gold-bright: #f7d98b;
+  --gold-deep: #b8893b;
+
+  --pos: #4ade80;
+  --neg: #f87171;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-deep: var(--gold-deep);
+  --color-pos: var(--pos);
+  --color-neg: var(--neg);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* Subtle radial glow behind the content for depth */
+  background-image:
+    radial-gradient(
+      120% 60% at 50% -10%,
+      rgba(232, 192, 116, 0.08) 0%,
+      rgba(232, 192, 116, 0) 60%
+    ),
+    radial-gradient(
+      80% 50% at 50% 110%,
+      rgba(184, 137, 59, 0.05) 0%,
+      rgba(184, 137, 59, 0) 70%
+    );
+  background-attachment: fixed;
+}
+
+.gold-text {
+  background: linear-gradient(
+    180deg,
+    var(--gold-bright) 0%,
+    var(--gold) 55%,
+    var(--gold-deep) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono), ui-monospace, monospace;
 }
